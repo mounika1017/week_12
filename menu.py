@@ -1,0 +1,17 @@
+import tkinter as tk
+root = tk.Tk()
+root.title("Menu Example")
+menu_bar = tk.Menu(root)
+root.config(menu=menu_bar)
+file_menu = tk.Menu(menu_bar, tearoff=0)
+file_menu.add_command(label="New")
+file_menu.add_command(label="Open")
+file_menu.add_command(label="Exit", command=root.quit)
+menu_bar.add_cascade(label="File", menu=file_menu)
+mb = tk.Menubutton(root, text="Options", relief="raised")
+mb.pack(pady=20)
+mb.menu = tk.Menu(mb, tearoff=0)
+mb["menu"] = mb.menu
+mb.menu.add_command(label="Option 1")
+mb.menu.add_command(label="Option 2")
+root.mainloop()
